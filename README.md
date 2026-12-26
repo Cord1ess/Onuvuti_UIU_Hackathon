@@ -62,18 +62,17 @@ You start by choosing one or more profiles. They can be combined.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph A["Browser A"]
-        direction TB
         CAM["Webcam"] --> AI["face-api + MediaPipe"]
         AI --> BUS(["Event bus"])
+        BUS --> OUT["Speech, captions,<br>vibration, waveform"]
+        BUS <--> MED["Mediator rules"]
         IN["Voice, text, emoji"] --> COMM["Communication context"]
         COMM <--> BUS
-        BUS --> MED["Mediator rules"]
-        BUS --> OUT["Speech, captions,<br>vibration, waveform"]
     end
-    COMM <-->|"Socket.IO signals"| S["Relay server<br>:3001"]
-    S <-->|"Socket.IO signals"| B["Browser B<br>same app, own profile"]
+    COMM <-->|"Socket.IO"| S["Relay server, port 3001"]
+    S <-->|"Socket.IO"| B["Browser B: same app, own profile"]
 ```
 
 The server only relays small messages of the form `{ type, payload }`. **The receiving browser decides how to present them** based on its own profile, so the sender never needs to know how the other person will experience a message. Inside the browser, an event bus connects the camera models, mediator and visualiser without re-rendering React on every frame.

@@ -7,27 +7,27 @@ OnuVuti is a single-page React app plus a small Node.js relay. All sensing and a
 ## Project layout
 
 ```text
-├── server/index.js             Relay server used by the app
-├── server.js                   Earlier server prototype, not used by the app
-├── index.html                  Page shell and web fonts
+├── server/index.js                         Relay server used by the app
+├── server.js                               Earlier server prototype, not used by the app
+├── index.html                              Page shell and web fonts
 ├── src/
-│   ├── main.tsx, App.tsx       Providers, then profile selection or hub
-│   ├── index.css               Theme styles, animations, colour filters
+│   ├── main.tsx, App.tsx                   Providers, then profile selection or hub
+│   ├── index.css                           Theme styles, animations, colour filters
 │   ├── context/
-│   │   ├── AccessibilityContext.tsx    Profiles, speech and colour settings
-│   │   └── CommunicationContext.tsx    Socket connection, peer and messages
+│   │   ├── AccessibilityContext.tsx        Profiles, speech and colour settings
+│   │   └── CommunicationContext.tsx        Socket connection, peer and messages
 │   ├── features/
-│   │   ├── SensoryHub.tsx      Main screen, starts and stops the services
-│   │   ├── EventBus.ts         Typed event bus (mitt)
-│   │   ├── CameraManager.ts    One shared webcam stream
-│   │   ├── ExpressionService.ts    Facial expressions (face-api)
-│   │   ├── GestureService.ts   Hand gestures (MediaPipe)
-│   │   ├── DecisionLayer.ts    Turns detections into announced emoji
-│   │   └── MediatorAgent.ts    Conversation nudges
+│   │   ├── SensoryHub.tsx                  Main screen, starts and stops the services
+│   │   ├── EventBus.ts                     Typed event bus (mitt)
+│   │   ├── CameraManager.ts                One shared webcam stream
+│   │   ├── ExpressionService.ts            Facial expressions (face-api)
+│   │   ├── GestureService.ts               Hand gestures (MediaPipe)
+│   │   ├── DecisionLayer.ts                Turns detections into announced emoji
+│   │   └── MediatorAgent.ts                Conversation nudges
 │   ├── hooks/
-│   │   ├── useSensors.ts       Speech, sound, vibration, Braille patterns
-│   │   └── useHapticSight.ts   Speaks labelled areas under the pointer
-│   └── components/             Chat window, composer, camera, waveform, settings
+│   │   ├── useSensors.ts                   Speech, sound, vibration, Braille patterns
+│   │   └── useHapticSight.ts               Speaks labelled areas under the pointer
+│   └── components/                         Chat window, composer, camera, waveform, settings
 └── docs/
 ```
 
